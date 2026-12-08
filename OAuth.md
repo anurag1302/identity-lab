@@ -36,6 +36,74 @@ The goal is to understand how an application can authenticate users through Auth
 - **Application:** Uses Auth0 for authentication and obtains tokens for accessing protected resources.
 - **API:** Acts as a resource server and validates access tokens issued for it.
 
+### High Level Diagram
+
+```mermaid
+
+flowchart TD
+    U[User / Browser]
+
+    subgraph APP["Your Applications"]
+        SPA[React SPA]
+        MVC[ASP.NET Core MVC]
+        API[.NET Web API]
+    end
+
+    subgraph AUTH0["Auth0 - Identity Broker"]
+        CONN[Enterprise OIDC Connection]
+        TOKENS[Auth0 Token Issuer]
+        USERS[Auth0 User Profiles]
+    end
+
+    subgraph ZITADEL["ZITADEL - Upstream Identity Provider"]
+        OIDC[OIDC Application]
+        DIR[User Directory]
+        AUTH[User Authentication]
+    end
+
+    U --> SPA
+    U --> MVC
+
+    SPA -->|OIDC + Authorization Code / PKCE| AUTH0
+    MVC -->|OIDC + Authorization Code| AUTH0
+
+    CONN <-->|OIDC Federation| OIDC
+    OIDC --> AUTH
+    AUTH <--> DIR
+
+    AUTH0 --> USERS
+    AUTH0 --> TOKENS
+
+    TOKENS -->|Access Token| API
+    API -->|Validate token| TOKENS
+
+```
+
+### Authentication Sequence Diagram
+
+```mermaid
+
+sequenceDiagram
+    actor User
+    participant App as Application
+    participant Auth0
+    participant Z as ZITADEL
+
+    User->>App: Access application
+    App->>Auth0: Redirect to authorize endpoint
+    Auth0->>Z: Redirect for authentication
+    Z->>User: Display login page
+    User->>Z: Enter credentials
+    Z->>Z: Authenticate user
+    Z-->>Auth0: Return authorization response
+    Auth0->>Auth0: Resolve federated user
+    Auth0-->>App: Return authorization response
+    App->>Auth0: Exchange code for tokens
+    Auth0-->>App: ID Token + Access Token
+    App-->>User: Complete login
+
+```
+
 ## 3. ZITADEL Configuration
 
 The following components were created in ZITADEL.
