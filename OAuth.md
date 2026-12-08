@@ -6,6 +6,33 @@ This lab explores identity federation using **ZITADEL as an upstream OpenID Conn
 
 The goal is to understand how an application can authenticate users through Auth0 while the actual user authentication is performed by an external identity provider.
 
+#### Visual Representation
+
+```mermaid
+
+flowchart LR
+    subgraph IDP["Upstream IdP - ZITADEL"]
+        REG["OIDC Client Registration<br/>Client ID + Secret<br/>Auth0 Callback URL"]
+    end
+
+    subgraph A0["Auth0 - Identity Broker"]
+        CONN["Enterprise OIDC Connection<br/>Issuer URL<br/>Client ID + Secret"]
+        APP["Downstream Applications"]
+        CONN --> APP
+    end
+
+    REG <-->|OIDC trust relationship| CONN
+
+```
+
+| Configuration                       | What it establishes                                    |
+| ----------------------------------- | ------------------------------------------------------ |
+| Register Auth0 at the IdP           | IdP trusts Auth0 as an OIDC client                     |
+| Register IdP as an Auth0 connection | Auth0 knows how to authenticate users through that IdP |
+
+> [!info] IMP
+> **One relationship, configured from both sides.**
+
 ## 2. Architecture
 
 ```text
