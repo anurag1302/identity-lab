@@ -29,6 +29,7 @@ builder.Services
         options.Scope.Add("openid");
         options.Scope.Add("profile");
         options.Scope.Add("email");
+        options.TokenValidationParameters.NameClaimType = "name";
     });
 
 builder.Services.AddAuthorization();

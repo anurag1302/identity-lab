@@ -10,7 +10,8 @@ public class HomeController : Controller
     [Authorize]
     public IActionResult Index()
     {
-        return View(User.Claims.ToList());    }
+        return View(User.Claims.ToList());
+    }
 
     public IActionResult Privacy()
     {
