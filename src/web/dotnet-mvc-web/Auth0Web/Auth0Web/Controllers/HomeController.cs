@@ -1,15 +1,16 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Auth0Web.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Auth0Web.Controllers;
 
 public class HomeController : Controller
 {
+    [Authorize]
     public IActionResult Index()
     {
-        return View();
-    }
+        return View(User.Claims.ToList());    }
 
     public IActionResult Privacy()
     {

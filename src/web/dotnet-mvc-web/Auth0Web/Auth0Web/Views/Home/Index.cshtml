@@ -2,7 +2,46 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@using System.Security.Claims
+@model IEnumerable<Claim>
+
+<h1>Authenticated User</h1>
+
+<h3>Identity</h3>
+
+<table class="table">
+    <tr>
+        <th>Is Authenticated</th>
+        <td>@User.Identity?.IsAuthenticated</td>
+    </tr>
+    <tr>
+        <th>Authentication Type</th>
+        <td>@User.Identity?.AuthenticationType</td>
+    </tr>
+    <tr>
+        <th>Name</th>
+        <td>@User.Identity?.Name</td>
+    </tr>
+</table>
+
+<h3>Claims</h3>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Claim Type</th>
+        <th>Value</th>
+        <th>Issuer</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var claim in Model)
+    {
+        <tr>
+            <td>@claim.Type</td>
+            <td style="word-break: break-all">@claim.Value</td>
+            <td>@claim.Issuer</td>
+        </tr>
+    }
+    </tbody>
+</table>
