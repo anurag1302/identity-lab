@@ -36,7 +36,6 @@ builder.Services
             context.ProtocolMessage.SetParameter(
                 "audience",
                 "https://identity-lab-api");
-
             return Task.CompletedTask;
         };
     });

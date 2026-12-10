@@ -23,7 +23,20 @@ public class HomeController : Controller
     public async Task<IActionResult> AccessToken()
     {
         var accessToken = await HttpContext.GetTokenAsync("access_token");
-        ViewBag.AccessToken = accessToken;
+
+        using var client = new HttpClient();
+
+        client.DefaultRequestHeaders.Authorization =
+            new System.Net.Http.Headers.AuthenticationHeaderValue(
+                "Bearer", accessToken);
+
+        var response = await client.GetAsync(
+            "http://localhost:5102/api/profile");
+
+        var result = await response.Content.ReadAsStringAsync();
+        
+        //var accessToken = await HttpContext.GetTokenAsync("access_token");
+        ViewBag.Result = result;
         return View();
     }
 
