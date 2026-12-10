@@ -30,6 +30,15 @@ builder.Services
         options.Scope.Add("profile");
         options.Scope.Add("email");
         options.TokenValidationParameters.NameClaimType = "name";
+        options.Resource = "https://identity-lab-api";
+        options.Events.OnRedirectToIdentityProvider = context =>
+        {
+            context.ProtocolMessage.SetParameter(
+                "audience",
+                "https://identity-lab-api");
+
+            return Task.CompletedTask;
+        };
     });
 
 builder.Services.AddAuthorization();
